@@ -20,7 +20,7 @@ function getHumanChoice() {
     return hum.toLowerCase().replaceAll(" ", "");
 }
 
-function playRound(humanChoice, computerChoice, humanScore, computerScore) {
+function playRound(humanChoice, computerChoice) {
     if ((humanChoice == "rock" && computerChoice == "scissors") || (humanChoice == "scissors" && computerChoice == "paper") || (humanChoice == "paper" && computerChoice == "rock")) {
         humanScore += 1;
         console.log("Human wins!\nComputer Choice: " + computerChoice.toUpperCase() +"\nTotal score: \nHuman: " + humanScore + " Computer: " + computerScore)
@@ -35,14 +35,13 @@ function playRound(humanChoice, computerChoice, humanScore, computerScore) {
     else {
         console.log("Invalid input.\nComputer Choice: " + computerChoice.toUpperCase() +"\nTotal score: \nHuman: " + humanScore + " Computer: " + computerScore)
     }
-    return humanScore, computerScore;
 }
 
-function playGame(humanChoice, computerChoice, computerScore, humanScore) {
-    while (computerScore < 5 || humanScore < 5) {
+function playGame(humanChoice, computerChoice) {
+    while (computerScore != 5 && humanScore != 5) {
         computerChoice = getComputerChoice();
         humanChoice = getHumanChoice();
-        playRound(humanChoice, computerChoice, humanScore, computerScore);
+        playRound(humanChoice, computerChoice);
         if (computerScore == 5) {
             console.log("Too bad! Computer won. Want to try again?\nScore:\nHuman: " + humanScore + " Computer: " + computerScore);
         }
