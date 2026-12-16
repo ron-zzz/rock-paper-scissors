@@ -35,11 +35,26 @@ function playRound(humanChoice, computerChoice, humanScore, computerScore) {
     else {
         console.log("Invalid input.\nComputer Choice: " + computerChoice.toUpperCase() +"\nTotal score: \nHuman: " + humanScore + " Computer: " + computerScore)
     }
+    return humanScore, computerScore;
 }
 
-let opp = getComputerChoice();
-let hum = getHumanChoice();
+function playGame(humanChoice, computerChoice, computerScore, humanScore) {
+    while (computerScore < 5 || humanScore < 5) {
+        computerChoice = getComputerChoice();
+        humanChoice = getHumanChoice();
+        playRound(humanChoice, computerChoice, humanScore, computerScore);
+        if (computerScore == 5) {
+            console.log("Too bad! Computer won. Want to try again?\nScore:\nHuman: " + humanScore + " Computer: " + computerScore);
+        }
+        else if (humanScore == 5) {
+            console.log("Congratulations! Human won. Want to try again?\nScore:\nHuman: " + humanScore + " Computer: " + computerScore);
+        }
+    }
+}
+
+let hum;
+let opp;
 let humanScore = 0;
 let computerScore = 0;
 
-playRound(hum, opp, humanScore, computerScore);
+playGame(hum, opp, computerScore, humanScore)
